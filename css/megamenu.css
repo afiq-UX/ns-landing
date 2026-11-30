@@ -31,7 +31,14 @@
    It breaks out of the 1280 container to the full viewport width. The fade
    now runs to a screen edge rather than a radial centre, so stopping it at
    the container would leave a column of flowers cut off at full strength on
-   anything wider than the frame. .megamenu clips the overflow. */
+   anything wider than the frame. .megamenu clips the overflow.
+
+   The tile is the traced flower — gold petals round a maroon heart, the
+   drawing the v2 homepage carries — not the flat grey ring lattice this
+   used to paint. It is two-toned, so it is painted rather than masked,
+   and the gradient masks the element instead of compositing with it.
+   Same 2x2 cell tile as the old file, so 228px still puts one flower
+   every 114px and the lattice does not change scale. */
 .megamenu__motif {
   position: absolute;
   top: 0;
@@ -39,8 +46,18 @@
   left: 50%;
   width: 100vw;
   transform: translateX(-50%);
-  background: url("../assets/img/bunga-lada.svg") repeat;
+  background: url("../assets/img/bunga-lada-traced.svg") repeat;
   background-size: 228px 228px;
+
+  /* The ring lattice was one flat grey and all but invisible, so a fade that
+     only reached half way across could leave it under the right-hand link
+     column without anyone noticing. Gold is not invisible: at full strength
+     the same fade puts a flower straight through "Lesen Abstraksi Air" and
+     its neighbours. Clearing the copy with the mask alone would mean fading
+     the motif out by 92% of the width, which leaves a sliver and no effect,
+     so the strength comes down instead and the fade is left where the frame
+     put it. */
+  opacity: 0.35;
   -webkit-mask-image: linear-gradient(to left, rgb(0 0 0) 0%, rgb(0 0 0 / 0.72) 21%, rgb(0 0 0 / 0) 50%);
   mask-image: linear-gradient(to left, rgb(0 0 0) 0%, rgb(0 0 0 / 0.72) 21%, rgb(0 0 0 / 0) 50%);
   pointer-events: none;
