@@ -1,0 +1,198 @@
+/* ==========================================================================
+   motion.css — the whole reveal system. Delete this file and the page
+   still works; everything here is the resting (revealed) state by default,
+   and only becomes hidden once js/reveal.js marks the document as capable.
+
+   Contract with reveal.js:
+     html.js-reveal      set by JS before first paint — only then do things hide
+     [data-reveal]       opt in. Value picks the treatment.
+     .is-in              added by the observer when the element enters view
+     --i                 child index, set by JS, drives the stagger
+   ========================================================================== */
+
+/* ---- Treatments: hidden state --------------------------------------------
+   Scoped under .js-reveal so a JS failure degrades to a plain visible page. */
+
+.js-reveal [data-reveal] {
+  will-change: transform, opacity;
+}
+
+/* rise — the quiet default for body sections */
+.js-reveal [data-reveal="rise"] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+/* wipe — the one loud moment. Breaker wordmarks climb out of a mask. */
+.js-reveal [data-reveal="wipe"] > * {
+  display: block;
+  transform: translateY(110%);
+  transition: transform var(--dur-slow) var(--ease-wipe);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+.js-reveal [data-reveal="wipe"] {
+  overflow: hidden;
+  padding-bottom: 0.08em; /* stop descenders being clipped at rest */
+}
+
+/* draw — the yellow rule under a wordmark, left to right */
+.js-reveal [data-reveal="draw"] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-slow) var(--ease-wipe) 220ms;
+}
+
+/* stagger — a grid whose children arrive in sequence */
+.js-reveal [data-reveal="stagger"] > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+/* ---- Revealed state ------------------------------------------------------ */
+
+.js-reveal [data-reveal="rise"].is-in {
+  opacity: 1;
+  transform: none;
+}
+.js-reveal [data-reveal="wipe"].is-in > *   { transform: none; }
+.js-reveal [data-reveal="draw"].is-in       { transform: scaleX(1); }
+.js-reveal [data-reveal="stagger"].is-in > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Once it has arrived, stop holding a compositor layer for it. */
+.js-reveal [data-reveal].is-in { will-change: auto; }
+
+/* ---- Reduced motion ------------------------------------------------------
+   Not "faster" — off. Everything starts and stays at its resting state. */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .js-reveal [data-reveal],
+  .js-reveal [data-reveal] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   The load sequence — masthead, then hero.
+
+   Separate from the scroll system on purpose. [data-reveal] waits for an
+   intersection; [data-load] fires once, on first paint, driven by
+   html.is-loaded.
+
+   Same safety contract: nothing hides unless the document has been marked
+   .js-reveal, and the watchdog in index.html drops that class if
+   reveal.js never runs.
+   ========================================================================== */
+
+/* ---- Masthead ------------------------------------------------------------
+   Settles down from above while the hero copy climbs up out of its mask —
+   two directions meeting, so the fold reads as one arrival rather than
+   eight separate fades. */
+
+.js-reveal [data-load] {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity var(--load-dur) var(--ease-out),
+    transform var(--load-dur) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--load-stagger));
+  will-change: transform, opacity;
+}
+
+.js-reveal.is-loaded [data-load] {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* ---- The sequence --------------------------------------------------------
+   Everything on the first screenful is in view at load, so without delays
+   it all reveals at once. .at-load (set by reveal.js) marks exactly those
+   elements, and each gets a place in the queue:
+
+     masthead  →  hero  →  Info & Perkhidmatan Utama
+
+   Scoping to .at-load matters: the same section reached by scrolling has
+   no .at-load, so it reveals on arrival instead of sitting through a
+   delay that was only ever meant for the opening.
+
+   The two end markers are derived, not typed — change a duration or add a
+   nav link and everything downstream re-times itself. */
+
+.js-reveal {
+  --masthead-end: calc(var(--load-last, 7) * var(--load-stagger) + var(--load-dur));
+  --hero-tail:    166ms;  /* last hero element's offset — shared, so the two cannot drift */
+  --hero-end:     calc(var(--masthead-end) + var(--hero-tail) + var(--load-dur));
+}
+
+/* During the opening, staggered children cascade at the load tempo too.
+   Below the fold they keep the quicker scroll --stagger: an intro pace
+   applied to a section you just scrolled to reads as lag. */
+.js-reveal .at-load {
+  --stagger: var(--load-stagger);
+}
+
+/* Hero — answers the masthead. */
+.js-reveal .hero__title-block [data-reveal="wipe"] {
+  --load-base: var(--masthead-end);
+}
+.js-reveal .hero__title-block [data-reveal="wipe"] > * {
+  transition-duration: var(--load-dur-slow);
+}
+.js-reveal .hero__title-block [data-reveal="rise"] {
+  --load-base: calc(var(--masthead-end) + 132ms);
+}
+.js-reveal .hero__search[data-reveal="rise"] {
+  --load-base: calc(var(--masthead-end) + var(--hero-tail));
+}
+.js-reveal .hero [data-reveal="rise"] {
+  transition-duration: var(--load-dur);
+}
+
+/* Info & Perkhidmatan Utama — last, and only when it is on screen at load.
+   Heading leads its own grid, so the cards land under a title that is
+   already there rather than racing it. */
+.js-reveal .services .section__head.at-load {
+  --load-base: var(--hero-end);
+}
+.js-reveal .services__grid.at-load {
+  --load-base: calc(var(--hero-end) + 106ms);
+}
+
+/* ---- Delay plumbing ------------------------------------------------------
+   --load-base shifts a whole treatment; it is 0 everywhere it is not set,
+   which is every section below the fold. */
+
+.js-reveal [data-reveal="rise"] {
+  transition-delay: var(--load-base, 0ms);
+}
+.js-reveal [data-reveal="wipe"] > * {
+  transition-delay: calc(var(--load-base, 0ms) + var(--i, 0) * var(--stagger));
+}
+.js-reveal [data-reveal="stagger"] > * {
+  transition-delay: calc(var(--load-base, 0ms) + var(--i, 0) * var(--stagger));
+}
+
+/* ---- Reduced motion ------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal [data-load] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

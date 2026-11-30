@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konsep B — Perkhidmatan Dahulu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+[data-menu][aria-expanded="true"] svg{transform:rotate(180deg)}
+[hidden]{display:none!important}
+
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.bg-lado{background-image:linear-gradient(to bottom, rgba(248,250,252,0) 0%, rgba(248,250,252,0.55) 40%, #F8FAFC 85%),url(assets/pattern-bunga.svg);background-size:100% 100%,300px 300px;background-repeat:no-repeat,repeat}
+</style>
+</head>
+<body>
+<div style="width: 100%; background: #FFFFFF; color: #18181B; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+
+<div style="background: #F4F4F5; border-bottom: 1px solid #E4E4E7; font-size: 13px; color: #3F3F46">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<span style="display: flex; gap: 8px; align-items: center"><img src="assets/bendera-negeri-sembilan.webp" alt="" style="display: inline-block; width: 24px; height: 12px; object-fit: cover; border: 1px solid #D4D4D8">Laman web rasmi Kerajaan Negeri Sembilan</span>
+<div style="display: flex; flex-wrap: wrap; gap: 16px"><a href="#" style="color: #3F3F46">Hubungi Kami</a><a href="#" style="color: #3F3F46">Aduan &amp; Maklumbalas</a><a href="#" style="color: #3F3F46">Balai Berita</a><a href="#" style="color: #3F3F46">Soalan Lazim</a><a href="#" style="color: #3F3F46">Peta Laman</a><span aria-hidden="true" style="color: #A1A1AA">|</span><a href="#" style="color: #3F3F46">Bahasa Melayu</a><a href="#" style="color: #3F3F46">English</a><a href="#" style="color: #3F3F46">Saiz teks</a></div>
+</div>
+</div>
+
+<header style="position: relative; z-index: 40; border-bottom: 1px solid #E4E4E7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<a href="#" style="display: flex; gap: 12px; align-items: center; text-decoration: none; color: #18181B">
+<img src="assets/jata-negeri-sembilan.png" alt="Jata Negeri Sembilan" style="display: block; height: 72px; width: auto; flex: none">
+<div style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 600">Negeri Sembilan</span><span style="font-size: 13px; color: #52525B">Portal Rasmi Kerajaan Negeri</span></div>
+</a>
+<nav aria-label="Navigasi utama" style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 15px">
+<a href="#" style="padding: 10px 14px; border-radius: 8px; background: #EFF6FF; color: #2563EB; text-decoration: none; font-weight: 600">Utama</a>
+<button type="button" data-menu="info" aria-expanded="false" aria-controls="mega-info" style="padding: 10px 14px; border-radius: 8px; color: #18181B; font-weight: 500; border: 0; background: transparent; font: inherit; font-weight: 500; cursor: pointer; display: flex; gap: 6px; align-items: center; min-height: 44px">Info &amp; Perkhidmatan<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex: none; transition: transform 0.15s"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"></path></svg></button>
+<button type="button" data-menu="kerajaan" aria-expanded="false" aria-controls="mega-kerajaan" style="padding: 10px 14px; border-radius: 8px; color: #18181B; font-weight: 500; border: 0; background: transparent; font: inherit; font-weight: 500; cursor: pointer; display: flex; gap: 6px; align-items: center; min-height: 44px">Kerajaan<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex: none; transition: transform 0.15s"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"></path></svg></button>
+<button type="button" data-menu="kakitangan" aria-expanded="false" aria-controls="mega-kakitangan" style="padding: 10px 14px; border-radius: 8px; color: #18181B; font-weight: 500; border: 0; background: transparent; font: inherit; font-weight: 500; cursor: pointer; display: flex; gap: 6px; align-items: center; min-height: 44px">Kakitangan<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex: none; transition: transform 0.15s"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"></path></svg></button>
+<a href="#" style="padding: 10px 16px; border-radius: 8px; border: 1px solid #D4D4D8; color: #18181B; text-decoration: none; font-weight: 500">Carian</a>
+</nav>
+</div>
+
+<div id="mega-info" data-mega hidden role="region" aria-label="Menu Info &amp; Perkhidmatan" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-top: 1px solid #E4E4E7; border-bottom: 1px solid #E4E4E7; box-shadow: 0 20px 40px rgba(24,24,27,0.12)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<a href="#" style="font-family: 'Poppins', sans-serif; font-size: 24px; font-weight: 600; color: #18181B; text-decoration: none; display: inline-flex; align-items: center; gap: 4px">Info &amp; Perkhidmatan<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></a>
+<button type="button" data-close-menu aria-label="Tutup menu" style="width: 44px; height: 44px; border-radius: 999px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 28px">
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Topik</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Perumahan</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Pendidikan</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Kesihatan</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Pertanian</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Pelaburan</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Pelancongan</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Sukan</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Tanah</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Air</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Agama &amp; Syariah</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Keselamatan &amp; Anti Dadah</a>
+
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Perkhidmatan atas Talian</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Bayaran Cukai Tanah</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Sistem Perkahwinan Islam</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Aduan Awam</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">N9Pay</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Sistem Perumahan NS (ePENS)</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">N9Digital Bantuan Rakyat</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Bantuan Ibu Tunggal (C4UN9)</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Sistem Pengurusan Sumber Air (SPSA)</a>
+
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Dasar &amp; Inisiatif</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Rancangan Pembangunan</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Inisiatif Belanjawan</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Pelan Ekonomi Digital</a>
+
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Borang Awam</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Borang permohonan abstraksi air</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Borang B</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Borang C</a>
+
+<a href="#" style="color: #1D4ED8; font-weight: 600; text-decoration: none; font-size: 15px; display: inline-flex; align-items: center; gap: 2px">Lihat semua<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></a>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Penerbitan</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Pelan Ekonomi Digital Negeri Sembilan 2027</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Penerbitan B</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Penerbitan C</a>
+
+<a href="#" style="color: #1D4ED8; font-weight: 600; text-decoration: none; font-size: 15px; display: inline-flex; align-items: center; gap: 2px">Lihat semua<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></a>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Tender &amp; Sebut Harga</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Terkini</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Ditutup</a>
+
+<a href="#" style="color: #1D4ED8; font-weight: 600; text-decoration: none; font-size: 15px; display: inline-flex; align-items: center; gap: 2px">Lihat semua<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></a>
+</div>
+
+</div>
+</div>
+</div>
+
+<div id="mega-kerajaan" data-mega hidden role="region" aria-label="Menu Kerajaan" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-top: 1px solid #E4E4E7; border-bottom: 1px solid #E4E4E7; box-shadow: 0 20px 40px rgba(24,24,27,0.12)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<a href="kerajaan.html" style="font-family: 'Poppins', sans-serif; font-size: 24px; font-weight: 600; color: #18181B; text-decoration: none; display: inline-flex; align-items: center; gap: 4px">Kerajaan<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></a>
+<button type="button" data-close-menu aria-label="Tutup menu" style="width: 44px; height: 44px; border-radius: 999px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 28px">
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Pimpinan Negeri</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Institusi Diraja</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Undang dan Tunku Besar Tampin</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Menteri Besar</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">EXCO</a>
+
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Dewan Undangan Negeri</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Cari ADUN anda</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Penyata Dewan</a>
+
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Pentadbiran</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Struktur Pentadbiran</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Struktur Organisasi</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Pejabat SUK</a>
+
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Agensi &amp; Daerah</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Direktori Agensi</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Seremban</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Port Dickson</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Rembau</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Jelebu</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Kuala Pilah</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Jempol</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Tampin</a>
+
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Mengenai Negeri Sembilan</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Pengenalan &amp; Lokasi</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Sejarah Penubuhan</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Adat Perpatih</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Bendera &amp; Jata</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Lagu Kebesaran</a>
+
+
+</div>
+
+</div>
+</div>
+</div>
+
+<div id="mega-kakitangan" data-mega hidden role="region" aria-label="Menu Kakitangan" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-top: 1px solid #E4E4E7; border-bottom: 1px solid #E4E4E7; box-shadow: 0 20px 40px rgba(24,24,27,0.12)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<a href="#" style="font-family: 'Poppins', sans-serif; font-size: 24px; font-weight: 600; color: #18181B; text-decoration: none; display: inline-flex; align-items: center; gap: 4px">Kakitangan<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></a>
+<button type="button" data-close-menu aria-label="Tutup menu" style="width: 44px; height: 44px; border-radius: 999px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 28px">
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Sistem Luaran</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">HRMIS</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">MyGovUC 3.0</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Portal iSPEKS</a>
+
+<a href="#" style="color: #1D4ED8; font-weight: 600; text-decoration: none; font-size: 15px; display: inline-flex; align-items: center; gap: 2px">Lihat semua<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></a>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Majlis Bersama Jabatan</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Pengenalan</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Keanggotaan MBJ</a>
+
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Borang Penjawat Awam</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Borang A</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Borang B</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Borang C</a>
+
+<a href="#" style="color: #1D4ED8; font-weight: 600; text-decoration: none; font-size: 15px; display: inline-flex; align-items: center; gap: 2px">Lihat semua<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></a>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #18181B; padding-bottom: 8px; border-bottom: 1px solid #E4E4E7">Akta &amp; Pekeliling</span>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Persekutuan</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Negeri</a>
+
+<a href="#" style="color: #3F3F46; text-decoration: none; font-size: 15px; line-height: 1.35">Garis Panduan</a>
+
+<a href="#" style="color: #1D4ED8; font-weight: 600; text-decoration: none; font-size: 15px; display: inline-flex; align-items: center; gap: 2px">Lihat semua<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></a>
+</div>
+
+</div>
+</div>
+</div>
+
+</header>
+
+<section class="bg-lado" style="background-color: #F8FAFC; border-bottom: 1px solid #E4E4E7">
+<div style="max-width: 860px; margin: 0 auto; padding: 72px 24px 56px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1D4ED8">Portal Rasmi Kerajaan Negeri Sembilan</span>
+<h1 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 44px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em">Apa yang anda perlukan hari ini?</h1>
+<form style="width: 100%; display: flex; flex-direction: column; gap: 8px; text-align: left" onsubmit="return false">
+<label for="cariB" style="font-size: 14px; font-weight: 500; color: #3F3F46">Cari perkhidmatan, borang, maklumat dan pengumuman Kerajaan Negeri Sembilan.</label>
+<div style="display: flex; gap: 8px">
+<input id="cariB" type="search" placeholder="Cth: bayar cukai tanah, rumah mampu milik, borang" style="flex: 1; min-width: 0; min-height: 56px; border: 1.5px solid #A1A1AA; border-radius: 10px; padding: 0 18px; font: inherit; font-size: 17px; background: #FFFFFF; color: #18181B">
+<button type="submit" style="min-height: 56px; padding: 0 28px; border: 0; border-radius: 10px; background: #2563EB; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Cari</button>
+</div>
+</form>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; font-size: 14px">
+<span style="color: #52525B; padding: 6px 0">Carian popular:</span>
+<a href="#" style="padding: 6px 12px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E4E4E7; text-decoration: none">Cukai tanah</a>
+<a href="#" style="padding: 6px 12px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E4E4E7; text-decoration: none">Rumah Mampu Milik</a>
+<a href="#" style="padding: 6px 12px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E4E4E7; text-decoration: none">Jawatan kosong</a>
+<a href="#" style="padding: 6px 12px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E4E4E7; text-decoration: none">Cuti umum 2026</a>
+<a href="#" style="padding: 6px 12px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E4E4E7; text-decoration: none">Borang</a>
+</div>
+</div>
+</section>
+
+<section aria-label="Banner" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 0">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 28px; line-height: 1.25; font-weight: 600">Selamat Menyambut Hari Deepavali</h2>
+<p style="margin: 0; color: #52525B">Selamat menyambut Hari Deepavali 2026 kepada seluruh masyarakat Hindu yang meraikannya, ikhlas daripada seluruh warga PSUKNS!</p>
+<div style="display: flex; gap: 16px; align-items: center; margin-top: 8px"><div style="display: flex; gap: 6px; align-items: center"><span aria-hidden="true" style="width: 32px; height: 4px; border-radius: 2px; background: #18181B"></span><span aria-hidden="true" style="width: 16px; height: 4px; border-radius: 2px; background: #D4D4D8"></span><span aria-hidden="true" style="width: 16px; height: 4px; border-radius: 2px; background: #D4D4D8"></span></div><div style="display: flex; gap: 8px; margin-left: auto"><button aria-label="Banner sebelumnya" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D4D4D8; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button><button aria-label="Banner seterusnya" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D4D4D8; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button></div></div>
+</div>
+<img src="assets/banner-deepavali.jpg" alt="Kad ucapan Selamat Menyambut Hari Deepavali daripada Pentadbiran Kerajaan Negeri Sembilan" style="display: block; width: 100%; aspect-ratio: 1440 / 480; object-fit: cover; border-radius: 12px; border: 1px solid #E4E4E7">
+</div>
+</section>
+
+<section aria-label="Negeri Sembilan dalam angka" style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 0"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: #E4E4E7; border: 1px solid #E4E4E7; border-radius: 12px; overflow: hidden"><div style="display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; background: #FFFFFF"><strong style="font-family: 'Poppins', sans-serif; font-size: 32px; font-weight: 600; color: #2563EB">1.24 juta</strong><span style="font-size: 14px; color: #3F3F46">Anggaran penduduk Negeri Sembilan, 2025</span><span style="font-size: 12px; color: #52525B">Sumber: DOSM</span></div><div style="display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; background: #FFFFFF"><strong style="font-family: 'Poppins', sans-serif; font-size: 32px; font-weight: 600; color: #2563EB">RM19.1 bil</strong><span style="font-size: 14px; color: #3F3F46">Pelaburan swasta diluluskan, 2025 (295 projek)</span><span style="font-size: 12px; color: #52525B">Sumber: MIDA</span></div><div style="display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; background: #FFFFFF"><strong style="font-family: 'Poppins', sans-serif; font-size: 32px; font-weight: 600; color: #2563EB">30</strong><span style="font-size: 14px; color: #3F3F46">Perkhidmatan &amp; sistem atas talian</span><span style="font-size: 12px; color: #52525B">Sumber: Portal Rasmi Negeri Sembilan</span></div></div></section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px">
+<h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: 600">Perkhidmatan utama</h2>
+<a href="#" style="font-weight: 600">Lihat semua perkhidmatan →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px">
+<a href="#" style="display: flex; gap: 14px; align-items: flex-start; padding: 20px; border: 1px solid #E4E4E7; border-radius: 12px; text-decoration: none; color: #18181B"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path></svg><span style="display: flex; flex-direction: column; gap: 4px"><strong>Cari Borang</strong><span style="font-size: 14px; color: #52525B">Borang berkenaan penduduk dan penjawat awam</span></span></a>
+<a href="#" style="display: flex; gap: 14px; align-items: flex-start; padding: 20px; border: 1px solid #E4E4E7; border-radius: 12px; text-decoration: none; color: #18181B"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path></svg><span style="display: flex; flex-direction: column; gap: 4px"><strong>Jawatan Kosong</strong><span style="font-size: 14px; color: #52525B">Kekosongan jawatan Kerajaan Negeri</span></span></a>
+<a href="#" style="display: flex; gap: 14px; align-items: flex-start; padding: 20px; border: 1px solid #E4E4E7; border-radius: 12px; text-decoration: none; color: #18181B"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg><span style="display: flex; flex-direction: column; gap: 4px"><strong>Perumahan</strong><span style="font-size: 14px; color: #52525B">Rumah Mampu Milik dan semakan permohonan</span></span></a>
+<a href="#" style="display: flex; gap: 14px; align-items: flex-start; padding: 20px; border: 1px solid #E4E4E7; border-radius: 12px; text-decoration: none; color: #18181B"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path></svg><span style="display: flex; flex-direction: column; gap: 4px"><strong>Tender &amp; Sebut Harga</strong><span style="font-size: 14px; color: #52525B">Kenyataan tawaran dan keputusan</span></span></a>
+<a href="#" style="display: flex; gap: 14px; align-items: flex-start; padding: 20px; border: 1px solid #E4E4E7; border-radius: 12px; text-decoration: none; color: #18181B"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span style="display: flex; flex-direction: column; gap: 4px"><strong>Buat Aduan</strong><span style="font-size: 14px; color: #52525B">Aduan, pertanyaan dan maklum balas</span></span></a>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 40px 24px">
+<h2 style="margin: 0 0 6px; font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: 600">Saya seorang…</h2>
+<p style="margin: 0 0 20px; color: #52525B">Pilih untuk melihat perkhidmatan yang berkaitan dengan anda.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<a href="#" style="display: flex; gap: 14px; align-items: center; padding: 14px; border: 1px solid #E4E4E7; border-radius: 12px; text-decoration: none; color: #18181B"><img src="assets/istock-comp-2159452355-penduduk.jpg" alt="" style="width: 72px; height: 72px; flex: none; border-radius: 10px; object-fit: cover"><span style="display: flex; flex-direction: column"><strong>Penduduk</strong><span style="font-size: 14px; color: #52525B">Cukai, perumahan, bantuan</span></span></a>
+<a href="#" style="display: flex; gap: 14px; align-items: center; padding: 14px; border: 1px solid #E4E4E7; border-radius: 12px; text-decoration: none; color: #18181B"><img src="assets/istock-comp-2156295601-pelabur.jpg" alt="" style="width: 72px; height: 72px; flex: none; border-radius: 10px; object-fit: cover"><span style="display: flex; flex-direction: column"><strong>Pelabur</strong><span style="font-size: 14px; color: #52525B">Peluang dan insentif pelaburan</span></span></a>
+<a href="#" style="display: flex; gap: 14px; align-items: center; padding: 14px; border: 1px solid #E4E4E7; border-radius: 12px; text-decoration: none; color: #18181B"><img src="assets/istock-comp-1439984035-pelancong.jpg" alt="" style="width: 72px; height: 72px; flex: none; border-radius: 10px; object-fit: cover"><span style="display: flex; flex-direction: column"><strong>Pelancong</strong><span style="font-size: 14px; color: #52525B">Destinasi dan acara</span></span></a>
+<a href="#" style="display: flex; gap: 14px; align-items: center; padding: 14px; border: 1px solid #E4E4E7; border-radius: 12px; text-decoration: none; color: #18181B"><img src="assets/wisma-negeri.webp" alt="" style="width: 72px; height: 72px; flex: none; border-radius: 10px; object-fit: cover"><span style="display: flex; flex-direction: column"><strong>Penjawat Awam</strong><span style="font-size: 14px; color: #52525B">Pekeliling dan sistem dalaman</span></span></a>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 48px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: 600">Pengumuman</h2><a href="#" style="font-weight: 600">Semua →</a></div>
+<div style="border: 1px solid #E4E4E7; border-radius: 12px; overflow: hidden">
+<a href="#" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px 20px; border-bottom: 1px solid #E4E4E7; text-decoration: none; color: #18181B"><span style="font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #DCFCE7; color: #14532D">Perumahan</span><span style="flex: 1; min-width: 240px; font-weight: 500">Iklan Rumah Mampu Milik Type A RM110,000, Taman Nilam Sari Fasa 3, Seremban</span></a>
+<a href="#" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px 20px; border-bottom: 1px solid #E4E4E7; text-decoration: none; color: #18181B"><span style="font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #DCFCE7; color: #14532D">Perumahan</span><span style="flex: 1; min-width: 240px; font-weight: 500">Jadual Kutipan Luar Bahagian Perumahan, Oktober 2026</span></a>
+<a href="#" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px 20px; border-bottom: 1px solid #E4E4E7; text-decoration: none; color: #18181B"><span style="font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #DBEAFE; color: #1E3A8A">Jawatan</span><span style="flex: 1; min-width: 240px; font-weight: 500">Pegawai Tadbir (Pentadbiran dan Sokongan) Gred N9</span></a>
+<a href="#" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px 20px; text-decoration: none; color: #18181B"><span style="font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #FEF3C7; color: #78350F">Tender</span><span style="flex: 1; min-width: 240px; font-weight: 500">Kenyataan Tawaran Tender pada 12 Oktober 2026</span></a>
+</div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: 600">Peristiwa</h2>
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 12px; background: #EFF6FF; border: 1px solid #BFDBFE"><a href="#" style="display: flex; gap: 14px; align-items: center; text-decoration: none; color: #18181B"><span style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 56px; height: 56px; flex: none; border-radius: 12px; line-height: 1; background: #2563EB; color: #FFFFFF"><strong style="font-size: 20px">27</strong><span style="font-size: 11px; font-weight: 700">NOV</span></span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">Pembentangan Belanjawan Negeri 2027</strong><span style="font-size: 13px; color: #52525B">Dewan Undangan Negeri</span></span></a><div style="display: flex; gap: 14px; align-items: center; text-decoration: none; color: #18181B"><span style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 56px; height: 56px; flex: none; border-radius: 12px; line-height: 1; background: #FFFFFF; border: 1px solid #BFDBFE; color: #1E3A8A"><strong style="font-size: 20px">25</strong><span style="font-size: 11px; font-weight: 700">DIS</span></span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">Hari Krismas</strong><span style="font-size: 13px; color: #52525B">Cuti umum seterusnya · auto dari kalendar</span></span></div></div>
+</div>
+</section>
+
+<section style="background: #F8FAFC; border-top: 1px solid #E4E4E7; border-bottom: 1px solid #E4E4E7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px"><h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: 600">Berita Negeri</h2><a href="#" style="font-weight: 600">Semua berita →</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<a href="#" style="display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 12px; overflow: hidden; text-decoration: none; color: #18181B"><img src="assets/berita-apresiasi-2026.jpg" alt="Menteri Besar Negeri Sembilan bersama pegawai kerajaan negeri di Majlis Apresiasi Minggu I³ 2026" style="display: block; width: 100%; height: 170px; object-fit: cover; object-position: center 35%;"><div style="padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #52525B">10 Nov 2026</span><strong>N9 lancar Pelan Strategik Pendigitalan 2026–2030, 101 inisiatif utama</strong></div></a>
+<a href="#" style="display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 12px; overflow: hidden; text-decoration: none; color: #18181B"><img src="assets/berita-pembangunan.jpg" alt="Foto berita: pembangunan Negeri Sembilan" style="display: block; width: 100%; height: 170px; object-fit: cover"><div style="padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #52525B">02 Sep 2026</span><strong>Tahap tepu bina rendah, peluang Negeri Sembilan rancang pembangunan</strong></div></a>
+<a href="#" style="display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 12px; overflow: hidden; text-decoration: none; color: #18181B"><img src="assets/berita-hari-kebangsaan.jpg" alt="Foto berita: sambutan Hari Kebangsaan" style="display: block; width: 100%; height: 170px; object-fit: cover"><div style="padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #52525B">31 Ogo 2026</span><strong>Lebih 30,000 pengunjung meriahkan Hari Kebangsaan</strong></div></a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: 600">Pimpinan Negeri</h2><a href="#" style="font-weight: 600">Kenali pimpinan →</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 20px; border: 1px solid #E4E4E7; border-radius: 12px; background: #FAFAFA">
+<img src="assets/yang-dipertuan-besar.jpg" alt="Potret rasmi Yang di-Pertuan Besar Negeri Sembilan" style="display: block; width: 140px; height: auto; flex: none; padding: 3px; background: #FFFFFF; border: 1px solid #D4D4D8">
+<div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #1D4ED8">Institusi Diraja</span><span style="font-size: 14px; color: #52525B; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Duli Yang Maha Mulia Yang di-Pertuan Besar Negeri Sembilan</span><strong style="font-family: 'Poppins', sans-serif; font-size: 24px; line-height: 1.3; font-weight: 600">Tuanku Muhriz ibni Almarhum Tuanku Munawir</strong><span style="font-size: 14px; color: #52525B; font-size: 12px; letter-spacing: 0.02em; opacity: 0.85">D.K., D.M.N., D.K.(PERAK), D.K.(PERLIS), D.K.(SELANGOR), D.K.(KEDAH), D.K.(KELANTAN), D.K.(JOHOR), D.K.(TERENGGANU), D.K.Y.R., P.P.T</span><a href="#" style="display: inline-flex; align-items: center; gap: 2px; font-weight: 600; text-decoration: none">Mengenai Institusi Diraja<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></a></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="display: flex; gap: 14px; align-items: center; padding: 14px; border: 1px solid #E4E4E7; border-radius: 12px"><img src="assets/istana-lama-seri-menanti.jpg" alt="Istana Lama Seri Menanti (Muzium Diraja)" style="width: 56px; height: 72px; flex: none; border-radius: 6px; object-fit: cover"><span style="display: flex; flex-direction: column"><strong>Undang &amp; Tunku Besar Tampin</strong><span style="font-size: 14px; color: #52525B">Adat Perpatih</span></span></div>
+<div style="display: flex; gap: 14px; align-items: center; padding: 14px; border: 1px solid #E4E4E7; border-radius: 12px"><img src="assets/menteri-besar.jpg" alt="Menteri Besar Negeri Sembilan" style="width: 56px; height: 72px; flex: none; border-radius: 6px; object-fit: cover; object-position: center top"><span style="display: flex; flex-direction: column"><strong>Menteri Besar</strong><span style="font-size: 14px; color: #52525B">Dato’ Haji Ismail Lasim</span></span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="#" style="padding: 8px 14px; border-radius: 8px; background: #F4F4F5; text-decoration: none; font-weight: 500">Ahli EXCO</a><a href="#" style="padding: 8px 14px; border-radius: 8px; background: #F4F4F5; text-decoration: none; font-weight: 500">Majlis Mesyuarat Kerajaan</a><a href="#" style="padding: 8px 14px; border-radius: 8px; background: #F4F4F5; text-decoration: none; font-weight: 500">Dewan Undangan Negeri (ADUN &amp; persidangan)</a></div>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: 600">Direktori agensi</h2>
+<a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border: 1px solid #E4E4E7; border-radius: 12px; text-decoration: none; color: #18181B"><span style="display: flex; flex-direction: column"><strong>Jabatan Negeri</strong><span style="font-size: 14px; color: #52525B">Jabatan &amp; unit</span></span><span aria-hidden="true" style="color: #2563EB">→</span></a>
+<a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border: 1px solid #E4E4E7; border-radius: 12px; text-decoration: none; color: #18181B"><span style="display: flex; flex-direction: column"><strong>Pejabat Daerah &amp; Tanah</strong><span style="font-size: 14px; color: #52525B">7 daerah</span></span><span aria-hidden="true" style="color: #2563EB">→</span></a>
+<a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border: 1px solid #E4E4E7; border-radius: 12px; text-decoration: none; color: #18181B"><span style="display: flex; flex-direction: column"><strong>Pihak Berkuasa Tempatan</strong><span style="font-size: 14px; color: #52525B">Majlis bandaraya &amp; perbandaran</span></span><span aria-hidden="true" style="color: #2563EB">→</span></a>
+<a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border: 1px solid #E4E4E7; border-radius: 12px; text-decoration: none; color: #18181B"><span style="display: flex; flex-direction: column"><strong>Badan Berkanun</strong><span style="font-size: 14px; color: #52525B">Agensi negeri</span></span><span aria-hidden="true" style="color: #2563EB">→</span></a>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding: 24px 28px; border-radius: 12px; background: #18181B; color: #FFFFFF">
+<span style="display: flex; flex-direction: column"><strong style="font-size: 18px">Adakah halaman ini membantu?</strong><span style="font-size: 14px; color: #D4D4D8">Maklum balas anda membantu kami menambah baik portal ini.</span></span>
+<span style="display: flex; gap: 8px"><button style="min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid #52525B; background: transparent; color: #FFFFFF; font: inherit; cursor: pointer">Ya</button><button style="min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid #52525B; background: transparent; color: #FFFFFF; font: inherit; cursor: pointer">Tidak</button></span>
+</div>
+</section>
+
+<footer style="background: #F4F4F5; border-top: 1px solid #E4E4E7; font-size: 14px; color: #3F3F46">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-family: 'Poppins', sans-serif; font-size: 18px; color: #18181B">Negeri Sembilan</strong><span>Platform digital rasmi Kerajaan Negeri Sembilan untuk perkhidmatan awam yang lebih cekap dan mudah diakses.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="color: #18181B">Pautan Pantas</strong><a href="#">Mengenai Kami</a><a href="#">Perkhidmatan</a><a href="#">Direktori Kakitangan</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="color: #18181B">Pautan Kerajaan</strong><a href="#">Portal MYGOV</a><a href="#">Portal Data Terbuka</a><a href="#">DOSM Negeri Sembilan</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="color: #18181B">Hubungi Kami</strong><span>Pejabat Setiausaha Kerajaan Negeri Sembilan, Tingkat 5, Blok A, Wisma Negeri, Jalan Dato’ Abdul Malek, 70503 Seremban, Negeri Sembilan.</span><span>Tel : 606-765 9900</span><span>Faks : 606-761 7386</span><a href="#">Hantar Maklumbalas</a></div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; border-top: 1px solid #E4E4E7; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between">
+<span>© Kerajaan Negeri Sembilan. Hak Cipta Terpelihara.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 16px"><a href="#">Hubungi Kami</a><a href="#">Aduan &amp; Maklumbalas</a><a href="#">Balai Berita</a><a href="#">Soalan Lazim</a><a href="#">Peta Laman</a></div>
+</div>
+</footer>
+<div style="position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: 'Inter', system-ui, sans-serif">
+
+<div id="chatPanel" hidden role="dialog" aria-label="Pembantu Maya" style="width: 360px; max-width: calc(100vw - 48px); border-radius: 20px; overflow: hidden; background: #FFFFFF; box-shadow: 0 24px 60px rgba(0,0,0,0.28); border: 1px solid #E4E4E7">
+<div style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: #2563EB; color: #FFFFFF">
+<img src="assets/chatbot.png" alt="" style="width: 40px; height: 40px; border-radius: 999px; object-fit: cover; flex: none">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><strong style="font-size: 15px">Pembantu Maya</strong><span style="font-size: 12px; color: #DBEAFE">Portal Rasmi Negeri Sembilan</span></div>
+<button type="button" data-toggle-chat aria-label="Tutup sembang" style="width: 36px; height: 36px; border-radius: 999px; border: 0; background: transparent; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="padding: 16px; background: #F8FAFC; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 8px; align-items: flex-end"><img src="assets/chatbot.png" alt="" style="width: 28px; height: 28px; border-radius: 999px; object-fit: cover; flex: none"><div style="padding: 12px 14px; border-radius: 16px 16px 16px 4px; background: #FFFFFF; border: 1px solid #E4E4E7; color: #18181B; font-size: 14px; line-height: 1.45">Selamat datang ke Portal Rasmi Negeri Sembilan. Apa yang boleh saya bantu hari ini?</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-left: 36px"><button type="button" style="min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid #BFDBFE; background: transparent; color: #1D4ED8; font: inherit; font-size: 13px; cursor: pointer">Bayar cukai tanah</button><button type="button" style="min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid #BFDBFE; background: transparent; color: #1D4ED8; font: inherit; font-size: 13px; cursor: pointer">Semak permohonan rumah</button><button type="button" style="min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid #BFDBFE; background: transparent; color: #1D4ED8; font: inherit; font-size: 13px; cursor: pointer">Cari borang</button><button type="button" style="min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid #BFDBFE; background: transparent; color: #1D4ED8; font: inherit; font-size: 13px; cursor: pointer">Hubungi agensi</button></div>
+</div>
+<form onsubmit="return false" style="display: flex; gap: 8px; padding: 12px; border-top: 1px solid #E4E4E7; background: #FFFFFF">
+<label for="chatInput" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Taip soalan anda</label>
+<input id="chatInput" type="text" placeholder="Taip soalan anda…" style="flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #E4E4E7; background: #F8FAFC; color: #18181B; font: inherit; font-size: 14px">
+<button type="submit" aria-label="Hantar" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: 0; background: #2563EB; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg></button>
+</form>
+</div>
+
+<div style="display: flex; gap: 10px; align-items: center">
+<span class="chat-pill" style="padding: 8px 14px; border-radius: 999px; background: #18181B; color: #FFFFFF; font-size: 13px; font-weight: 600; box-shadow: 0 8px 20px rgba(0,0,0,0.18)">Ada soalan? Tanya kami</span>
+<button type="button" data-toggle-chat aria-expanded="false" aria-controls="chatPanel" aria-label="Buka Pembantu Maya" style="width: 64px; height: 64px; padding: 0; border-radius: 999px; border: 3px solid #2563EB; background: #FFFFFF; cursor: pointer; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.28); flex: none"><img src="assets/chatbot.png" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></button>
+</div>
+</div>
+</div>
+<script>
+(function(){
+  var buttons=[].slice.call(document.querySelectorAll('[data-menu]'));
+  var panels=[].slice.call(document.querySelectorAll('[data-mega]'));
+  function closeAll(){panels.forEach(function(p){p.hidden=true});buttons.forEach(function(b){b.setAttribute('aria-expanded','false')});}
+  buttons.forEach(function(b){b.addEventListener('click',function(){
+    var key=b.getAttribute('data-menu');var p=document.getElementById('mega-'+key);var open=!p.hidden;
+    closeAll(); if(!open){p.hidden=false;b.setAttribute('aria-expanded','true');}
+  });});
+  [].slice.call(document.querySelectorAll('[data-close-menu]')).forEach(function(b){b.addEventListener('click',closeAll)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();setChat(false);}});
+  document.addEventListener('click',function(e){if(!e.target.closest('header')) closeAll();});
+  var chat=document.getElementById('chatPanel');var pill=document.querySelector('.chat-pill');
+  var chatBtns=[].slice.call(document.querySelectorAll('[data-toggle-chat]'));
+  function setChat(on){if(!chat)return;chat.hidden=!on;if(pill)pill.hidden=on;chatBtns.forEach(function(b){if(b.hasAttribute('aria-expanded'))b.setAttribute('aria-expanded',on?'true':'false')});if(on){var i=document.getElementById('chatInput');if(i)i.focus();}}
+  chatBtns.forEach(function(b){b.addEventListener('click',function(){setChat(chat.hidden)})});
+})();
+</script>
+</body>
+</html>

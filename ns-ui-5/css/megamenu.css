@@ -1,0 +1,391 @@
+/* ==========================================================================
+   megamenu.css — the full-bleed panel that drops out of the masthead.
+   Geometry mirrors Figma "Mega Menu / …" (node 531:33267) and its three
+   components: megamenu item, nav-item, link text (node 531:33320).
+   ========================================================================== */
+
+/* The hero clips its own shader plate, so the panel lives outside it and
+   this wrapper is what both are positioned against. */
+.masthead-zone {
+  position: relative;
+  z-index: 20;
+}
+
+.megamenu {
+  position: absolute;
+  top: 88px;            /* masthead: 24px padding + 64px row */
+  left: 0;
+  width: 100%;
+  overflow: hidden;      /* keeps the full-bleed motif off the page scrollbar */
+  background: var(--n9-light);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.12);
+  color: var(--ink);
+}
+
+.megamenu[hidden] { display: none; }
+
+/* Bunga lada lattice. Densest against the right edge and gone by the middle
+   of the panel, so the motif never sits behind the rail or the pane copy —
+   the same read as the Kerajaan page header.
+
+   It breaks out of the 1280 container to the full viewport width. The fade
+   now runs to a screen edge rather than a radial centre, so stopping it at
+   the container would leave a column of flowers cut off at full strength on
+   anything wider than the frame. .megamenu clips the overflow. */
+.megamenu__motif {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: url("../assets/img/bunga-lada.svg") repeat;
+  background-size: 228px 228px;
+  -webkit-mask-image: linear-gradient(to left, rgb(0 0 0) 0%, rgb(0 0 0 / 0.72) 21%, rgb(0 0 0 / 0) 50%);
+  mask-image: linear-gradient(to left, rgb(0 0 0) 0%, rgb(0 0 0 / 0.72) 21%, rgb(0 0 0 / 0) 50%);
+  pointer-events: none;
+}
+
+/* One height for every menu: the tallest panel is Sistem Luaran's 20 links.
+   min- rather than a hard height so a longer group can still grow instead of
+   being clipped. */
+.megamenu__inner {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 755px;
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+/* ---- Section head band ---------------------------------------------------
+   Figma node 592:52. Every megamenu opens with the section it belongs to
+   and a way straight into that section's own page — the annotation on the
+   link reads "to parent page". It sits above .megamenu__inner, so the
+   bunga lada wash (which starts at the inner) stays clear of it.
+   ------------------------------------------------------------------------ */
+
+.megamenu__head {
+  position: relative;
+  background: var(--n9-light);
+  border-bottom: var(--hairline) solid #e5e5e5;
+}
+
+.megamenu__head-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  /* 36px lines the band up with the rail's link text, not the rail box. */
+  padding: 16px 36px 14px;
+}
+
+.mm-section-eyebrow {
+  font-size: var(--size-label);
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--n9-red);
+}
+
+/* A red rule flows in from the left and fills to the right end on hover.
+   It lives on ::after, which nothing else targets, so no transition
+   shorthand elsewhere can wipe it out; inline-block keeps the rule the
+   width of the words rather than the band. */
+.mm-section-link {
+  position: relative;
+  display: inline-block;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: normal;
+  color: #0a0a0a;
+}
+/* Hover fills the words themselves with red, left to right. The gradient is
+   three link-widths with a wide feather through the middle, so what crosses
+   the text is a soft edge rather than a hard boundary — red smoke drifting
+   across rather than a progress bar.
+
+   Behind @supports because text painted by background-clip has to be
+   transparent, and transparent text with no painted background is an
+   invisible link. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .mm-section-link {
+    background-image: linear-gradient(
+      to right,
+      var(--n9-red) 0%,
+      var(--n9-red) 33.33%,
+      #0a0a0a 66.67%,
+      #0a0a0a 100%
+    );
+    background-repeat: no-repeat;
+    /* Three element-widths: a red third, a feather exactly one width wide,
+       then a dark third. At rest only the dark third is over the text and
+       at the end only the red one, so the feather is the whole animation
+       and neither end state shows a half-tinted word. */
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    transition: background-position var(--dur-sweep) var(--ease-in);
+  }
+  .mm-section-link:hover,
+  .mm-section-link:focus-visible { background-position: 0 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mm-section-link { transition: none; }
+  }
+}
+
+/* ---- Rail ---------------------------------------------------------------- */
+
+/* Both columns sit above the motif, so the rail's white stays solid. */
+.mm-rail,
+.mm-pane { position: relative; }
+
+.mm-rail {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 344px;
+  padding: 20px;
+  background: var(--n9-light);
+  border-right: var(--hairline) solid #e5e5e5;
+}
+
+.mm-rail__items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mm-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  /* Transparent by default so going active never nudges the label. */
+  border-left: 2px solid transparent;
+  font-family: var(--font-text);
+  font-size: var(--size-body);
+  font-weight: 500;
+  line-height: 22px;
+  color: #0a0a0a;
+  text-align: left;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+.mm-item__chev {
+  flex: none;
+  color: #6b6b6b;
+}
+
+/* The red edge wipes down from the top rather than snapping on. It sits on
+   the transparent border so the label never moves. */
+.mm-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -2px;
+  width: 2px;
+  background: var(--n9-red);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform var(--dur-sweep) var(--ease-in);
+}
+.mm-item:hover::before,
+.mm-item:focus-visible::before,
+.mm-item[aria-selected="true"]::before { transform: scaleY(1); }
+
+.mm-item:hover,
+.mm-item:focus-visible { background: #f1f5f9; }
+.mm-item[aria-selected="true"] { background: none; }
+
+.mm-rail__foot { margin-top: auto; }
+.mm-rail__foot .mm-rule { margin: 0 4px; }
+.mm-rail__foot .mm-cta { margin: 16px 0 0 16px; }
+
+/* ---- Pane ---------------------------------------------------------------- */
+
+.mm-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 0;
+  min-width: 0;
+  padding: 40px 40px 48px;
+}
+
+.mm-panel { display: none; }
+.mm-panel.is-current {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* With the height fixed, the closing rule and CTA sit on the pane's baseline
+   rather than trailing a short list halfway up the panel. */
+.mm-panel .mm-rule { margin-top: auto; }
+
+.mm-panel__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 34px;
+}
+.mm-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 39px;
+  color: var(--ink);
+}
+.mm-deck {
+  font-size: var(--size-meta);
+  line-height: 20px;
+  color: #6b6b6b;
+}
+
+/* Two columns that fill down and then across, the way the design reads. */
+.mm-cols {
+  width: 676px;          /* 318 + 40 gutter + 318 */
+  max-width: 100%;
+  column-count: 2;
+  column-gap: 40px;
+  margin-bottom: 32px;
+}
+
+.mm-link {
+  display: flex;
+  break-inside: avoid;
+  margin-bottom: 2px;
+  flex-direction: column;
+  /* flex-start so the label shrinks to its text rather than filling the
+     column — the rule is sized off the label. */
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8px 12px;
+  font-size: var(--size-body);
+  line-height: 22px;
+  color: #0a0a0a;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+/* The 4px below the label is the gap the rule sits in; the rule itself is
+   taken out of flow so the row stays 42px tall in both states. */
+.mm-link__label {
+  position: relative;
+  display: block;
+  margin-bottom: 4px;
+}
+.mm-link__label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(100% + 2px);
+  width: 100%;
+  height: 2px;
+  background: var(--n9-red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-sweep) var(--ease-in);
+}
+.mm-link:hover .mm-link__label::after,
+.mm-link:focus-visible .mm-link__label::after { transform: scaleX(1); }
+.mm-link[aria-current="page"] { color: var(--n9-red); }
+
+.mm-rule {
+  height: 1px;
+  background: #e5e5e5;
+}
+
+.mm-cta {
+  display: inline-block;
+  margin-top: 23px;
+  font-size: var(--size-meta);
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--ink);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.mm-cta:hover,
+.mm-cta:focus-visible { color: var(--n9-red); }
+
+/* ---- Trigger + scrim ------------------------------------------------------ */
+
+/* ---- Masthead, while a menu is open --------------------------------------
+   The red hero plate reads as a stray band once the white panel is under it,
+   so the masthead borrows the panel's surface and flips its text to black. */
+
+/* The band is pinned to the hero, which is already full-bleed, so it needs no
+   viewport-width trickery. It sits above the shader plate and below the row.
+   Every page that puts the masthead on a dark header needs it, not just the
+   home page: without it the open menu leaves a red strip above a white panel
+   and the red active item is unreadable against it. */
+.hero::after,
+.page-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  height: 88px;            /* 24px hero padding + the 64px row */
+  background: var(--n9-light);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.masthead-zone.is-menu-open .hero::after,
+.masthead-zone.is-menu-open .page-hero::after { opacity: 1; }
+
+.masthead {
+  z-index: 1;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.masthead-zone.is-menu-open .masthead { color: var(--ink); }
+.masthead-zone.is-menu-open .masthead :focus-visible { outline-color: var(--n9-black); }
+
+.masthead__nav .primary a { position: relative; }
+.masthead__nav .primary a[aria-expanded="true"] { color: var(--n9-red); }
+
+.mm-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.25);
+}
+.mm-scrim[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-link__line::before { transition: none; }
+}
+
+@media (max-width: 900px) {
+  /* Below the breakpoint the masthead stacks, so the panel can't be pinned
+     to a fixed offset — it becomes an in-flow block instead. */
+  .megamenu {
+    position: static;
+    box-shadow: none;
+    border-top: var(--hairline) solid #e5e5e5;
+  }
+  .megamenu__inner { flex-direction: column; }
+  .mm-rail {
+    width: 100%;
+    border-right: 0;
+    border-bottom: var(--hairline) solid #e5e5e5;
+  }
+  .mm-pane { padding: 24px; }
+  .mm-cols { width: 100%; column-count: 1; }
+  .mm-scrim { display: none; }
+}
