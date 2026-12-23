@@ -39,8 +39,16 @@
   left: 50%;
   width: 100vw;
   transform: translateX(-50%);
-  background: url("../assets/img/bunga-lada.svg") repeat;
+  background: url("../assets/img/bunga-lada-traced.svg") repeat;
   background-size: 228px 228px;
+
+  /* The ring tile was one flat grey and nearly invisible, so it could sit
+     at full strength. Gold cannot: unmodified it puts a flower straight
+     through "Lesen Abstraksi Air" and its neighbours in the right-hand
+     column. The frame itself answers how far to pull it back — sampled at
+     92% across, where this mask stands at ~0.89, its gold reads #f7e0b6 and
+     its plum #bc8997, both ~0.49 over white, which puts the layer at 0.55. */
+  opacity: 0.55;
   -webkit-mask-image: linear-gradient(to left, rgb(0 0 0) 0%, rgb(0 0 0 / 0.72) 21%, rgb(0 0 0 / 0) 50%);
   mask-image: linear-gradient(to left, rgb(0 0 0) 0%, rgb(0 0 0 / 0.72) 21%, rgb(0 0 0 / 0) 50%);
   pointer-events: none;
