@@ -21,7 +21,11 @@
   align-items: center;
   overflow: hidden;
   padding: 24px var(--gutter-hero) 68px;
-  background: var(--maroon);
+  /* Black, not maroon: the frame paints this header #000000, and the wash
+     above is calibrated against that same black. --n9-black is the Figma
+     paint style for it. The homepage hero in components.css keeps the
+     maroon -- this is the only surface the frame moved. */
+  background: var(--n9-black);
   color: var(--n9-light);
 }
 
