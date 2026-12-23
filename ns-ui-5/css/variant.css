@@ -177,73 +177,20 @@ html { scrollbar-gutter: stable; }
   border-bottom: 7px solid transparent;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  /* The chevron still turns — it reports state. It just turns at once. */
-  .v2 .nav-link__chev { transition: none; }
-}
 
+/* ===== Masthead - what the search button does to the row =================
+   Sizes, weights, the chevron and the link-group rhythm moved to
+   components.css, because the Kerajaan page draws this masthead too and
+   does not load this file. Keeping them here is what let the two pages
+   drift apart: Kerajaan fell back to the base sizes, lost the chevron,
+   and nothing on the page said why.
 
-/* ===== Masthead · resized, chevrons, search ===============================
-   Utility 14 -> 16, primary 16 -> 18, both Urbanist Bold, and each primary
-   link gains a 24px chevron. The search button closes the row.
+   What is genuinely homepage-only stays. The search button sits at the end
+   of this row and the frame butts it against the last link, so the row's
+   own gap goes to zero and the 24px rhythm lives on .primary__links.
    ========================================================================== */
 
-.v2 .hero--v2 .masthead__nav { font-weight: 700; }
-
-.v2 .hero--v2 .masthead__nav .utility {
-  font-size: var(--size-body);
-  letter-spacing: var(--track-16);
-}
-
-/* gap 0 on the row: the frame butts the search button against the last
-   link, and the 24px rhythm lives on the link group instead. */
-.v2 .hero--v2 .masthead__nav .primary {
-  gap: 0;
-  font-size: var(--size-nav);
-  letter-spacing: var(--track-nav);
-}
-
-.v2 .primary__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 24px;
-}
-
-.v2 .primary__links > a { display: flex; align-items: center; }
-
-/* 2px under the text, per the frame's `text` wrapper — it is what keeps the
-   label's sweeping underline off the chevron's baseline. */
-.v2 .nav-link__text {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-bottom: 2px;
-}
-
-/* Inline SVG rather than an <img>, because the chevron has to take the
-   link’s colour: white over the hero, --ink once the panel opens behind
-   the masthead, red on the link whose panel is open. As a file it carried
-   stroke="white", which left all three invisible against the open panel. */
-.v2 .nav-link__chev {
-  flex: none;
-  width: var(--size-nav-icon);
-  height: var(--size-nav-icon);
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-
-/* Pointing down means "there is more"; pointing up means "this is the one
-   that is open, and taking it again puts it away". */
-.v2 .primary__links > a[aria-expanded="true"] .nav-link__chev {
-  transform: rotate(180deg);
-}
-
-/* The sweep belongs to the label, not to label + chevron, so the rule that
-   components.css hangs on the anchor is stood down here. The replacement
-   is declared there too, with every other sweep on the site — one
-   definition, so duration and easing cannot drift. */
-.v2 .primary__links > a::after { content: none; }
+.v2 .hero--v2 .masthead__nav .primary { gap: 0; }
 
 .v2 .masthead__search {
   display: flex;
@@ -1149,7 +1096,6 @@ html { scrollbar-gutter: stable; }
   /* The masthead stacks here, so the search button leaves the end of the
      nav row and the row keeps its own rhythm. */
   .v2 .hero--v2 .masthead__nav .primary { gap: 24px; }
-  .v2 .primary__links { gap: 16px; }
 
   /* Four 26px names will not sit across a tablet; two rows of two will. */
   .v2 .hero__persona { grid-template-columns: repeat(2, 1fr); }

@@ -35,12 +35,12 @@
      stylesheet until the edge object expires. Changing this token changes
      the URL, which no cache can have seen before. Bump it on any release
      that touches css/ or js/. -->
-<link rel="stylesheet" href="css/tokens.css?v=20261116">
-<link rel="stylesheet" href="css/base.css?v=20261116">
-<link rel="stylesheet" href="css/components.css?v=20261116">
-<link rel="stylesheet" href="css/megamenu.css?v=20261116">
-<link rel="stylesheet" href="css/kerajaan.css?v=20261116">
-<link rel="stylesheet" href="css/motion.css?v=20261116">
+<link rel="stylesheet" href="css/tokens.css?v=20261223">
+<link rel="stylesheet" href="css/base.css?v=20261223">
+<link rel="stylesheet" href="css/components.css?v=20261223">
+<link rel="stylesheet" href="css/megamenu.css?v=20261223">
+<link rel="stylesheet" href="css/kerajaan.css?v=20261223">
+<link rel="stylesheet" href="css/motion.css?v=20261223">
 </head>
 <body>
 
@@ -68,9 +68,11 @@
         <a href="#" data-load>Soalan Lazim</a>
       </nav>
       <nav class="primary" aria-label="Navigasi utama">
-        <a href="#" data-megamenu="mm-info" data-load>Info &amp; Perkhidmatan</a>
-        <a href="#" data-megamenu="mm-kerajaan" data-load>Kerajaan</a>
-        <a href="#" data-megamenu="mm-kakitangan" data-load>Kakitangan</a>
+        <span class="primary__links">
+          <a href="#" data-megamenu="mm-info" data-load><span class="nav-link__text">Info &amp; Perkhidmatan</span><svg class="nav-link__chev" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><path d="M8 10L12 14L16 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#" data-megamenu="mm-kerajaan" data-load><span class="nav-link__text">Kerajaan</span><svg class="nav-link__chev" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><path d="M8 10L12 14L16 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#" data-megamenu="mm-kakitangan" data-load><span class="nav-link__text">Kakitangan</span><svg class="nav-link__chev" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><path d="M8 10L12 14L16 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </span>
       </nav>
     </div>
   </header>
@@ -624,7 +626,7 @@
   <img src="assets/img/chatbot-avatar.png" alt="" width="64" height="64">
 </button>
 
-<script src="js/reveal.js?v=20261116"></script>
-<script src="js/megamenu.js?v=20261116"></script>
+<script src="js/reveal.js?v=20261223"></script>
+<script src="js/megamenu.js?v=20261223"></script>
 </body>
 </html>

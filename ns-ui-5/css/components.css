@@ -97,7 +97,7 @@
   justify-content: center;
   gap: 12px;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   white-space: nowrap;
 }
 .masthead__nav nav {
@@ -107,8 +107,50 @@
   gap: 24px;
   line-height: var(--lh-ui);
 }
-.masthead__nav .utility { font-size: var(--size-meta); letter-spacing: var(--track-14); }
-.masthead__nav .primary { font-size: var(--size-body); letter-spacing: var(--track-16); }
+.masthead__nav .utility { font-size: var(--size-body); letter-spacing: var(--track-16); }
+.masthead__nav .primary { font-size: var(--size-nav);  letter-spacing: var(--track-nav); }
+
+/* ---- Primary links: label + chevron ------------------------------------
+   Lives here, not in variant.css, because both the homepage and the
+   Kerajaan page draw this masthead and only the homepage loads variant.
+   Scoping it there is what let the two drift: Kerajaan fell back to the
+   base sizes, lost the chevron, and nothing said why. One definition, one
+   look, on every page that has a masthead. */
+.primary__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.primary__links > a { display: flex; align-items: center; }
+
+/* 2px under the text, per the frame's `text` wrapper — it is what keeps the
+   label's sweeping underline off the chevron's baseline. */
+.nav-link__text {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 2px;
+}
+
+/* Inline SVG rather than an <img>, because the chevron has to take the
+   link's colour: white over the hero, --ink once the panel opens behind
+   the masthead, red on the link whose panel is open. As a file it carried
+   stroke="white", which left all three invisible against the open panel. */
+.nav-link__chev {
+  flex: none;
+  width: var(--size-nav-icon);
+  height: var(--size-nav-icon);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+/* Pointing down means "there is more"; pointing up means "this is the one
+   that is open, and taking it again puts it away". */
+.primary__links > a[aria-expanded="true"] .nav-link__chev {
+  transform: rotate(180deg);
+}
 
 /* ---- Title + search ---------------------------------------------------- */
 
@@ -761,9 +803,9 @@
 .gov-card__cta,
 .explore__link > span:first-child,
 .explore__cta,
-/* Variant 2 masthead (index-v2.html). Its primary links wrap their label in
-   a span so the rule hugs the text and clears the chevron beside it. */
-.v2 .nav-link__text {
+/* The primary links wrap their label in a span so the rule hugs the text
+   and clears the chevron beside it. */
+.nav-link__text {
   position: relative;
 }
 
@@ -776,7 +818,7 @@
 .gov-card__cta::after,
 .explore__link > span:first-child::after,
 .explore__cta::after,
-.v2 .nav-link__text::after {
+.nav-link__text::after {
   content: "";
   position: absolute;
   left: 0;
@@ -792,7 +834,7 @@
 /* Offsets match what the old text-decoration used. */
 .masthead__nav a::after,
 .popular a span::after,
-.v2 .nav-link__text::after { margin-top: 4px; }
+.nav-link__text::after { margin-top: 4px; }
 .news__title::after,
 .footer__col a:not(.underline)::after,
 .crumb a::after,
@@ -819,8 +861,13 @@
 .explore__link:focus-visible > span:first-child::after,
 .explore__cta:hover::after,
 .explore__cta:focus-visible::after,
-.v2 .primary__links > a:hover .nav-link__text::after,
-.v2 .primary__links > a:focus-visible .nav-link__text::after { transform: scaleX(1); }
+.primary__links > a:hover .nav-link__text::after,
+.primary__links > a:focus-visible .nav-link__text::after { transform: scaleX(1); }
+
+/* The sweep belongs to the label, not to label + chevron, so the rule hung
+   on the anchor above is stood down for these links. Must come after the
+   sweep: same specificity, so order is what decides it. */
+.primary__links > a::after { content: none; }
 
 /* Footer links hug their text rather than the column they sit in. */
 .footer__col a { width: fit-content; }
@@ -835,7 +882,9 @@
   .gov-card__cta::after,
   .explore__link > span:first-child::after,
   .explore__cta::after,
-  .v2 .nav-link__text::after,
+  .nav-link__text::after,
+  /* The chevron still turns - it reports state. It just turns at once. */
+  .nav-link__chev,
   .lk::before,
   .chatbot { transition: none; }
 }
@@ -901,6 +950,8 @@
   .hero__search { width: 100%; }
   .masthead { flex-direction: column; align-items: flex-start; }
   .masthead__nav { align-items: flex-start; }
+  /* The masthead stacks here, so the link group tightens with it. */
+  .primary__links { gap: 16px; }
 
   .breaker--tourism > .container,
   .breaker--dark .container { flex-direction: column; align-items: stretch; }
