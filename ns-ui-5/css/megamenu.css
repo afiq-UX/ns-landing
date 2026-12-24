@@ -39,18 +39,28 @@
   left: 50%;
   width: 100vw;
   transform: translateX(-50%);
-  background: url("../assets/img/bunga-lada-traced.svg") repeat;
-  background-size: 228px 228px;
+  background: url("../assets/img/bunga-lada-traced-megamenu.svg") repeat;
+  /* The shader sizes its own cell as minDim / tiles, minDim being the shorter
+     side of the fill. The frame is 1280x567 and tiles is 10, so a flower every
+     56.7px; the SVG carries a 2x2 block of cells, hence 113.4px. This was
+     228px — a flower every 114px, exactly double — which is what made it read
+     so much larger than the Kerajaan header beside it. */
+  background-size: 113.4px 113.4px;
 
-  /* The ring tile was one flat grey and nearly invisible, so it could sit
-     at full strength. Gold cannot: unmodified it puts a flower straight
-     through "Lesen Abstraksi Air" and its neighbours in the right-hand
-     column. The frame itself answers how far to pull it back — sampled at
-     92% across, where this mask stands at ~0.89, its gold reads #f7e0b6 and
-     its plum #bc8997, both ~0.49 over white, which puts the layer at 0.55. */
-  opacity: 0.55;
-  -webkit-mask-image: linear-gradient(to left, rgb(0 0 0) 0%, rgb(0 0 0 / 0.72) 21%, rgb(0 0 0 / 0) 50%);
-  mask-image: linear-gradient(to left, rgb(0 0 0) 0%, rgb(0 0 0 / 0.72) 21%, rgb(0 0 0 / 0) 50%);
+  /* The shader's own opacity, straight off the file. Sampling the frame agrees:
+     at 92% across, where the mask below stands at ~0.89, its gold reads #f7e0b6
+     and its plum #bc8997, both ~0.49 over white. */
+  opacity: 0.5;
+
+  /* The fade is a line, not an edge. Figma runs it from (24.16%, 44.07%) to
+     (97.37%, 7.82%) with reverse on, so flowers are absent at the first point
+     and whole at the second: a diagonal climbing to the right, not the
+     horizontal sweep this used to be. Projected onto the CSS gradient axis of
+     the 1280x567 frame, those two points land at 27% and 96.9% along a 77.6deg
+     line. Fade softness is 1, which in the shader means smoothstep, so the
+     middle stops trace t*t*(3-2t) instead of a straight ramp. */
+  -webkit-mask-image: linear-gradient(77.6deg, rgb(0 0 0 / 0) 27%, rgb(0 0 0 / 0.16) 44.5%, rgb(0 0 0 / 0.5) 62%, rgb(0 0 0 / 0.84) 79.4%, rgb(0 0 0) 96.9%);
+  mask-image: linear-gradient(77.6deg, rgb(0 0 0 / 0) 27%, rgb(0 0 0 / 0.16) 44.5%, rgb(0 0 0 / 0.5) 62%, rgb(0 0 0 / 0.84) 79.4%, rgb(0 0 0) 96.9%);
   pointer-events: none;
 }
 
